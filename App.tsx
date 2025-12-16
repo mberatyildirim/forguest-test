@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import Header from './components/Header';
 import MenuCard from './components/MenuCard';
+import AIChat from './components/AIChat';
 import { ViewState, CartItem, MenuItem, ServiceItem, Language } from './types';
 import { 
   MENU_ITEMS, 
@@ -30,7 +31,8 @@ import {
   MessageCircle,
   ChefHat,
   Star,
-  MapPin
+  MapPin,
+  Sparkles
 } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -211,6 +213,28 @@ const App: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* AI Assistant Banner */}
+      <button 
+        onClick={() => setCurrentView('chat')}
+        className="w-full glass-panel p-6 rounded-3xl relative overflow-hidden group hover:border-orange-500/30 transition-all text-left"
+      >
+        <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-orange-500/10 to-amber-500/10 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+        <div className="flex items-center justify-between relative z-10">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform">
+              <Sparkles size={24} strokeWidth={1.5} />
+            </div>
+            <div>
+              <h3 className="font-bold text-white text-lg">AI Assistant</h3>
+              <p className="text-slate-400 text-xs">Otel hakkında her şeyi sorun</p>
+            </div>
+          </div>
+          <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-white/10 group-hover:text-white transition-colors">
+            <ArrowRight size={16} />
+          </div>
+        </div>
+      </button>
 
       {/* Action Grid */}
       <div className="grid grid-cols-2 gap-4">
@@ -477,6 +501,7 @@ const App: React.FC = () => {
         {currentView === 'dining' && <DiningView />}
         {currentView === 'amenities' && <AmenitiesView />}
         {currentView === 'cart' && <CartView />}
+        {currentView === 'chat' && <AIChat />}
       </main>
 
       {/* --- MODALS --- */}
